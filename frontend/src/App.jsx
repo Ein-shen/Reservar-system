@@ -5,7 +5,7 @@ import { Routes, Route } from 'react-router-dom'
 
 
 import { Login } from './Authentication/Login'
-import { Signin } from './Authentication/Signin'
+import { Signup } from './Authentication/Signup'
 import { Dashboard } from './Components/Dashboard'
 import { Overview } from './Components/Overview'
 import { Hero } from './Components/Hero'
@@ -20,7 +20,9 @@ function App() {
 
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/signin" element={<Signin />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/landingpage" element={<LandingPage />} />
+      
 
       <Route path="/dashboard" element={<Dashboard />}>
         <Route path="hero" element={<Hero />} />
