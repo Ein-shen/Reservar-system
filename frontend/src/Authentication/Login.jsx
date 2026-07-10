@@ -1,34 +1,84 @@
 import React from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 
 export const Login = () => {
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  const navigate = useNavigate()
+
   return (
-    <div className=' w-full'>
-      <div className='flex flex-col justify-center border border-1 '>
-        <h1 className='font-bold text-lg'>
-          Login
+    <div className="theme-bg min-h-screen flex items-center justify-center overflow-y-auto py-8">
+      <div className=" theme-card p-8 rounded-xl shadow-md w-full max-w-md">
+
+        {/* Logo / Welcome */}
+        <div className="flex flex-col items-center gap-2 mb-6">
+          <img
+            src="/suitcase.png"
+            alt="Suitcase"
+            className="w-16 h-16"
+          />
+        </div>
+
+        <h1 className="text-2xl font-mono mb-6 text-center">
+          Welcome to Reserve System
         </h1>
 
-        <form>
+        {/* Error */}
+        {error && (
+          <div className="bg-red-100 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
+            ❌ {error}
+          </div>
+        )}
 
-          <input 
-           placeholder='Email'
+        {/* Divider */}
+        <div className="flex items-center my-5">
+          <hr className="flex-1 border-gray-400" />
 
-           className='border border-1 w-full p-2 rounded-md'
-           type="
-          " />
+          <span className="mx-3 text-gray-500 text-sm">
+            Continue with Auth
+          </span>
 
-          <input 
-           placeholder='Password'
+          <hr className="flex-1 border-gray-400" />
+        </div>
 
-           className='border border-1 w-full p-2 rounded-md'
-           type="
-          " />
+        <div>
+          <h2 className="text-xl font-mono mb-6 text-center pb-10">
+            Login now
+          </h2>
+        </div>
 
-          <button className='border border-1 rounded-md w-full p-2 '>
+       
+        {/* Google Login */}
+        <button
+          type="button"
+          // onClick={handleGoogle}
+          // disabled={loading}
+          className="hover:bg-white/10 theme-hover theme-border w-full border border-white/20 py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-50 disabled:opacity-50 mt-4"
+        >
+          <img
+            src="https://www.google.com/favicon.ico"
+            alt="Google"
+            className="w-5 h-5"
+          />
 
-            Login
-          </button>
-        </form>
+          Continue with Google
+        </button>
+
+        {/* Signup */}
+        <p className="text-center text-sm text-gray-500 mt-4">
+          Don't have an account?{' '}
+          <Link
+            to="/signin"
+            className="text-blue-500 hover:underline"
+          >
+            Sign up
+          </Link>
+        </p>
 
       </div>
     </div>
