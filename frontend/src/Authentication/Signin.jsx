@@ -4,80 +4,120 @@ import { useState } from 'react'
 
 export const Signin = () => {
 
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-
+   
   const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [username, setUsername] = useState('')
+
+  
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+
+    // Check before sending anything to the server
+    if (password !== confirmPassword) {
+      setError('Passwords do not match')
+      return
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const res = await api.post('/auth/signup', { username, email, password })
+      setUser(res.data)
+      navigate(`/dashboard/overview`)
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not create account. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
-    <div className="theme-bg min-h-screen flex items-center justify-center overflow-y-auto py-8">
-      <div className="theme-card p-8 rounded-xl shadow-md w-full max-w-md">
+     <div className="relative min-h-screen flex items-center justify-center overflow-y-auto py-8 px-4">
+           
+    
+          <div className="relative z-10 bg-white/20 backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
+            <div className="flex flex-col items-center gap-1 mb-4 sm:mb-6">
+              <p className="font-bold flex flex-row items-center gap-2 text-sm  sm:text-base">Welcome to reservar system </p>
+            </div>
+    
+            <h1 className="text-xl sm:text-2xlfont-bold mb-4 sm:mb-6 text-center">
+              Welcome Back!
+            </h1>
+    
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:gap-4">
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="autofill-fix border bg-transparent   rounded-lg px-4 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="autofill-fix border bg-transparent rounded-lg  px-4 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
 
-        {/* Logo / Welcome */}
-        <div className="flex flex-col items-center gap-2 mb-6">
-          <img
-            src="/suitcase.png"
-            alt="Suitcase"
-            className="w-16 h-16"
-          />
-        </div>
-
-        <h1 className="text-2xl font-mono mb-6 text-center">
-          Welcome to Reserve System
-        </h1>
-
-        {/* Error */}
-        {error && (
-          <div className="bg-red-100 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
-            ❌ {error}
+               <input
+                  type="password"
+                  placeholder="Confirm Password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                  className="autofill-fix border bg-transparent   rounded-lg px-4 py-2   text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+    
+              {error && (
+                <p className="text-red-300 text-sm text-center" role="alert">
+                  {error}
+                </p>
+              )}
+    
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-blue-500 border  hover:bg-blue-600 disabled:opacity-60   py-2 rounded-lg text-sm sm:text-base"
+              >
+                {loading ? 'Signing up...' : 'Signup'}
+              </button>
+            </form>
+    
+            <div className="flex items-center my-3 sm:my-4">
+              <hr className="flex-1 " />
+              <span className="mx-3 text-gray-300 text-xs sm:text-sm">or</span>
+              <hr className="flex-1  " />
+            </div>
+    
+            <button
+              type="button"
+              className="w-full border    hover:bg-white/20 py-2 rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base"
+            >
+              <img src="https://www.google.com/favicon.ico" className="w-4 h-4 sm:w-5 sm:h-5" alt="Google" />
+              Continue with Google
+            </button>
+    
+            <p className="text-center text-xs sm:text-sm  mt-4">
+              Don't have an account?{' '}
+              <Link to="/login" className="text-blue-300 hover:underline">
+                Sign up
+              </Link>
+            </p>
           </div>
-        )}
-
-        {/* Divider */}
-        <div className="flex items-center my-5">
-          <hr className="flex-1 border-gray-400" />
-
-          <span className="mx-3 text-gray-500 text-sm">
-            Continue with Auth
-          </span>
-
-          <hr className="flex-1 border-gray-400" />
         </div>
-
-        <div>
-          <h2 className="text-xl font-mono mb-6 text-center pb-10">
-            Sign up now
-          </h2>
-        </div>
-
-        {/* Google Signup */}
-        <button
-          type="button"
-          onClick={"handleGoogle"}
-          disabled={loading}
-          className="w-full theme-border border border-white/30 theme-hover py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-white/10 disabled:opacity-50 mt-4"
-        >
-          <img
-            src="https://www.google.com/favicon.ico"
-            alt="Google"
-            className="w-5 h-5"
-          />
-
-          Continue with Google
-        </button>
-
-        {/* Login */}
-        <p className="text-center text-sm text-gray-500 mt-4">
-          Already have an account?{' '}
-          <Link
-            to="/login"
-            className="text-blue-500 hover:underline"
-          >
-            Login
-          </Link>
-        </p>
-
-      </div>
-    </div>
+        
   )
 }
