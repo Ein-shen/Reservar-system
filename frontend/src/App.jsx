@@ -20,7 +20,7 @@ function App() {
 
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signin />} />
+      <Route path="/signin" element={<Signin />} />
 
       <Route path="/dashboard" element={<Dashboard />}>
         <Route path="hero" element={<Hero />} />
