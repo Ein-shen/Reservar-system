@@ -90,7 +90,7 @@ export const Login = () => {
 
         <p className="text-center text-xs sm:text-sm  mt-4">
           Don't have an account?{' '}
-          <Link to="/signin" className="text-blue-300 hover:underline">
+          <Link to="/signup" className="text-blue-300 hover:underline">
             Sign up
           </Link>
         </p>
