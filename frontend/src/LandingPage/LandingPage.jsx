@@ -2,6 +2,12 @@ import React from 'react'
 
 export const LandingPage = () => {
   return (
-    <div>LandingPage</div>
+    <div>
+      <div>
+        <h1>
+          this landing page
+        </h1>
+      </div>
+    </div>
   )
 }
